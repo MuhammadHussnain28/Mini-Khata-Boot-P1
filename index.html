@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Khata</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 18px 48px;
+      background: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 220px);
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f766e;
+    }
+    .subtitle {
+      color: #475569;
+      margin: 4px 0 0;
+      font-size: 15px;
+    }
+    .badge {
+      background: #ccfbf1;
+      color: #115e59;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .message {
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      display: none;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid transparent;
+    }
+    .message.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+    .message.success {
+      display: block;
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #1e293b;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .card-customer h2 { border-bottom-color: #99f6e4; }
+    .card-udhaar h2 { border-bottom-color: #fde68a; }
+    .card-payment h2 { border-bottom-color: #a7f3d0; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 12px;
+      margin-bottom: 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14px;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 11px 14px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background: #0f766e;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.08s, background 0.15s;
+    }
+    button:hover { background: #115e59; }
+    button:active { transform: translateY(1px); }
+    .btn-udhaar { background: #d97706; }
+    .btn-udhaar:hover { background: #b45309; }
+    .btn-payment { background: #059669; }
+    .btn-payment:hover { background: #047857; }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    th {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tbody tr:hover { background: #f8fafc; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .empty {
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      margin: 8px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Mini Khata</h1>
+      <p class="subtitle">Track customer udhaar and payments accurately</p>
+    </div>
+    <span class="badge">Digital Ledger</span>
+  </header>
+
+  <div id="message" class="message" role="alert"></div>
+
+  <div class="grid">
+    <form id="add-customer-form" class="card card-customer">
+      <h2>Add Customer</h2>
+      <label for="customer-name">Name</label>
+      <input id="customer-name" type="text" placeholder="e.g. Ahmed" required>
+
+      <label for="customer-phone">Phone</label>
+      <input id="customer-phone" type="text" placeholder="e.g. 0300-1" required>
+
+      <label for="customer-limit">Udhaar Limit (Rs)</label>
+      <input id="customer-limit" type="number" min="1" step="1" placeholder="e.g. 5000" required>
+
+      <button type="submit">Add Customer</button>
+    </form>
+
+    <form id="add-udhaar-form" class="card card-udhaar">
+      <h2>Add Udhaar</h2>
+      <label for="udhaar-phone">Customer</label>
+      <select id="udhaar-phone" required>
+        <option value="">-- Select customer --</option>
+      </select>
+
+      <label for="udhaar-amount">Amount (Rs)</label>
+      <input id="udhaar-amount" type="number" min="1" step="1" placeholder="e.g. 500" required>
+
+      <label for="udhaar-date">Date</label>
+      <input id="udhaar-date" type="date" required>
+
+      <button type="submit" class="btn-udhaar">Add Udhaar</button>
+    </form>
+
+    <form id="add-payment-form" class="card card-payment">
+      <h2>Receive Payment</h2>
+      <label for="payment-phone">Customer</label>
+      <select id="payment-phone" required>
+        <option value="">-- Select customer --</option>
+      </select>
+
+      <label for="payment-amount">Amount (Rs)</label>
+      <input id="payment-amount" type="number" min="1" step="1" placeholder="e.g. 500" required>
+
+      <label for="payment-date">Date</label>
+      <input id="payment-date" type="date" required>
+
+      <button type="submit" class="btn-payment">Receive Payment</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Customers &amp; Balances</h2>
+    <p id="empty-state" class="empty">No customers yet. Add your first customer above.</p>
+    <div class="table-wrap">
+      <table id="customers-table" style="display: none;">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th class="num">Limit (Rs)</th>
+            <th class="num">Balance (Rs)</th>
+          </tr>
+        </thead>
+        <tbody id="customers-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
